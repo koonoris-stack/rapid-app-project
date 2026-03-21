@@ -1,8 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
-import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import nodemailer from 'nodemailer';
 
 export async function POST(request: Request) {
   try {
@@ -36,9 +34,17 @@ export async function POST(request: Request) {
       throw insertError;
     }
 
-    // Send OTP via Resend
-    const { error: emailError } = await resend.emails.send({
-      from: 'Near Me Garbage <onboarding@resend.dev>',
+    // Send OTP via Gmail
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_APP_PASSWORD,
+      },
+    });
+
+    await transporter.sendMail({
+      from: `"Near Me Garbage App" <${process.env.GMAIL_USER}>`,
       to: email,
       subject: 'รหัส OTP สำหรับรีเซ็ตรหัสผ่าน',
       html: `
@@ -53,10 +59,6 @@ export async function POST(request: Request) {
         </div>
       `,
     });
-
-    if (emailError) {
-      throw emailError;
-    }
 
     return NextResponse.json({ message: 'ส่ง OTP ไปยังอีเมลของคุณแล้ว' }, { status: 200 });
 
