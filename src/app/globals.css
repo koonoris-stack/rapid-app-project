@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #129575;
+  --color-primary-400: var(--theme-400);
+  --color-primary-500: var(--theme-500);
+  --color-primary-600: var(--theme-600);
+  --color-primary-700: var(--theme-700);
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  :root, .theme-dark {
+    --theme-400: var(--color-green-400);
+    --theme-500: var(--color-green-500);
+    --theme-600: var(--color-green-600);
+    --theme-700: var(--color-green-700);
+
+    /* Dark Mode Colors */
+    --bg-main: #000000;
+    --bg-subtle: #0a0a0a;
+    --bg-panel: #111111;
+    --bg-card: #141414;
+    --text-main: #ffffff;
+    --text-muted: #9ca3af;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --glass-bg: rgba(15, 15, 15, 0.92);
+
+    /* Safe area insets */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+  }
+
+  .theme-light {
+    --theme-400: var(--color-green-400);
+    --theme-500: var(--color-green-500);
+    --theme-600: var(--color-green-600);
+    --theme-700: var(--color-green-700);
+
+    /* Light Mode Colors */
+    --bg-main: #f9fafb;
+    --bg-subtle: #f3f4f6;
+    --bg-panel: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --border-subtle: rgba(0, 0, 0, 0.1);
+    --border-strong: rgba(0, 0, 0, 0.2);
+    --glass-bg: rgba(255, 255, 255, 0.92);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+  }
+
+  body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100dvh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  input, button, textarea {
+    font-family: inherit;
+  }
+}
+
+/* Phone frame container — centers app on desktop */
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: #000;
+  overflow: hidden;
+}
+
+@media (min-width: 500px) {
+  body {
+    background: var(--bg-subtle);
+  }
+
+  .phone-frame {
+    min-height: 100dvh;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.06),
+      0 20px 80px rgba(0,0,0,0.8);
+  }
+}

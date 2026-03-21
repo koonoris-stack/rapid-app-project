@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?features=docs%2Cdatabase%2Cdevelopment%2Cdebugging%2Cfunctions%2Cstorage%2Cbranching"
+    },
+    "figma-bridge": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@gethopp/figma-mcp-bridge"]
+    }
+  }
+}
